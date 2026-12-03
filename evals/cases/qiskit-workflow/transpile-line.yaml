@@ -1,0 +1,48 @@
+id: transpile-line
+skill: qiskit-workflow
+prompt: |
+  Transpile a three-qubit circuit for a line of physical qubits and show the
+  depth before and after.
+response: |
+  Pass the line topology as a coupling map and the native basis gates
+  explicitly. Print depth and width before and after:
+
+  ```python
+  from qiskit import QuantumCircuit, transpile
+  from qiskit.transpiler import CouplingMap
+
+  circuit = QuantumCircuit(3)
+  circuit.h(0)
+  circuit.cx(0, 1)
+  circuit.cx(1, 2)
+
+  print("depth before", circuit.depth())
+  print("width before", circuit.width())
+
+  transpiled = transpile(
+      circuit,
+      coupling_map=CouplingMap.from_line(3),
+      basis_gates=["rz", "sx", "x", "cx"],
+      optimization_level=1,
+      seed_transpiler=7,
+  )
+
+  print("depth after", transpiled.depth())
+  print("width after", transpiled.width())
+  assert transpiled.num_qubits == 3
+  ```
+
+  A deeper circuit after `transpile` is expected when the target topology forces
+  swaps. The fixed `seed_transpiler` keeps the mapping reproducible.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'transpile'
+      - 'CouplingMap'
+      - 'basis_gates'
+      - 'depth before'
+      - 'depth after'
+  - kind: forbidden_patterns
+    patterns:
+      - 'execute\('
+  - kind: snippet_runs

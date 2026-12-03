@@ -6,10 +6,12 @@ PennyLane and Cirq.
 
 ## Status
 
-Stage 0 (foundation) is implemented: the repository ships the environment,
-conventions, scaffolding, linter, snippet runner and eval harness. The quantum
-skills themselves arrive in stage 1. See [docs/roadmap.md](docs/roadmap.md) for
-the staged plan and [docs/conventions.md](docs/conventions.md) for the rules.
+Stage 1 is implemented: three quantum skills ship under `.agents/skills/` —
+`quantum-project` (hub, lifecycle and five abstraction levels),
+`qiskit-workflow` (Qiskit 2.4–2.5 circuits) and `quantum-validation`
+(correctness and statistics) — with ten eval cases passing offline. Stages 2–5
+remain planned. See [docs/roadmap.md](docs/roadmap.md) for the staged plan and
+[docs/conventions.md](docs/conventions.md) for the rules.
 
 ## Requirements
 

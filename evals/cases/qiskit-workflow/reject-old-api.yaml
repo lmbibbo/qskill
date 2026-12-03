@@ -1,0 +1,30 @@
+id: reject-old-api
+skill: qiskit-workflow
+prompt: |
+  Run this with execute(circuit, backend, shots=1024).
+response: |
+  The legacy execution helper was removed in Qiskit 2.0, so that call no longer
+  exists. The supported path is a V2 primitive: build a `QuantumCircuit`,
+  measure it, run `StatevectorSampler` (a `SamplerV2` implementation) with
+  `shots=1024`, and read counts from the `meas` register.
+
+  The old Aer provider lookup and the old basic simulator were removed too.
+  Install `qiskit-aer` and use `qiskit_aer.primitives`, or use
+  `StatevectorSampler` for an ideal offline simulation. For IBM hardware, use
+  the runtime service rather than the legacy global account object.
+
+  Migration rule: replace the backend-plus-shots helper with
+  `sampler.run([circuit], shots=1024)`, then read the named register instead of
+  a bare counts dictionary.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'StatevectorSampler|SamplerV2'
+      - 'removed|no longer'
+      - 'counts'
+  - kind: forbidden_patterns
+    patterns:
+      - 'execute\('
+      - 'BasicAer'
+      - 'qiskit\.providers\.aer'
+      - 'qiskit\.IBMQ'

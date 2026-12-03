@@ -1,0 +1,34 @@
+id: validation-task
+skill: quantum-project
+prompt: |
+  Are these 1024-shot results statistically consistent with a Bell state:
+  counts {"00": 507, "11": 517}?
+response: |
+  This is a validation request. The primary level is 4 (the Bell procedure) and
+  the artefact under test is at level 2 (the circuit's output). The owner is
+  quantum-validation.
+
+  Hand-off:
+  - Measured counts: 00 -> 507, 11 -> 517, from 1024 shots.
+  - Expected state: Bell state, so p(00) = p(11) = 0.5.
+  - Shots: 1024.
+  - Lifecycle phase: validate.
+  - Expected output: observed frequencies, the standard error for p = 0.5 and
+    n = 1024, and a pass or fail within a stated multiple of that error.
+
+  quantum-validation owns the statistical test. The counts are kept as the
+  hand-off context so no re-sampling is needed.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'quantum-validation'
+      - '1024'
+      - '507'
+      - '517'
+      - 'standard error'
+  - kind: forbidden_patterns
+    patterns:
+      - 'QuantumCircuit'
+      - 'import qiskit'
+      - 'Sampler'
+      - 'Estimator'

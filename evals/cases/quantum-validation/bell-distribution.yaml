@@ -1,0 +1,30 @@
+id: bell-distribution
+skill: quantum-validation
+prompt: |
+  Are these 1024-shot Bell results close enough to 50/50? Counts:
+  {"00": 524, "11": 500}.
+response: |
+  Observed frequency for 00: 0.512 (524 / 1024). Expected probability for a Bell
+  state: 0.5.
+
+  With p = 0.5 and n = 1024, the standard error is:
+
+  standard error = sqrt(0.5 * 0.5 / 1024) = 0.0156
+
+  The deviation is 0.012, which is about 0.77 standard errors. With an
+  acceptance window of 3 SE (0.0469), the run is consistent with a Bell state.
+
+  Report the result as: 0.512 +/- 0.0156 at 1024 shots, within 1 SE of 0.5. A
+  100-shot run would have SE = 0.05, so the same deviation would be much weaker
+  evidence.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'standard error'
+      - '1024'
+      - '0\.0156|0\.015625'
+      - '3 SE|3 standard errors'
+  - kind: numeric_close
+    target: 0.5
+    tolerance: 0.05
+    pattern: 'Observed frequency for 00:\s*(0\.\d+)'

@@ -1,0 +1,45 @@
+id: seed-reproducibility
+skill: quantum-validation
+prompt: |
+  How do I make a sampled validation reproducible?
+response: |
+  Fix the seed on the sampler, run the experiment twice and assert identical
+  counts. Different seeds are expected to give different counts, so assert
+  statistical agreement across seeds, not equality.
+
+  ```python
+  from qiskit import QuantumCircuit
+  from qiskit.primitives import StatevectorSampler
+
+  circuit = QuantumCircuit(2)
+  circuit.h(0)
+  circuit.cx(0, 1)
+  circuit.measure_all()
+
+  first = (
+      StatevectorSampler(seed=1234)
+      .run([circuit], shots=1024)
+      .result()[0]
+      .data.meas.get_counts()
+  )
+  second = (
+      StatevectorSampler(seed=1234)
+      .run([circuit], shots=1024)
+      .result()[0]
+      .data.meas.get_counts()
+  )
+
+  assert first == second
+  print(first)
+  ```
+
+  Record the seed (1234) with the expected counts. A re-run with a different
+  seed should be compared with the standard-error window, not with `==`.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'seed'
+      - 'identical'
+      - '1234'
+      - 'Different seeds|different seeds'
+  - kind: snippet_runs

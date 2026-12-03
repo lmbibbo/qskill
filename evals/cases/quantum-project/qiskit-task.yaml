@@ -1,0 +1,32 @@
+id: qiskit-task
+skill: quantum-project
+prompt: |
+  Build a Bell state with Qiskit and sample 1024 shots.
+response: |
+  This request belongs to levels 3 and 2: Qiskit syntax and a two-qubit
+  circuit. The goal level is 4, because the Bell state is the procedure the
+  circuit must realise. The owner is qiskit-workflow.
+
+  Hand-off:
+  - Goal: prepare a Bell state and sample 1024 shots.
+  - Primary level: 3 (Qiskit syntax); goal level: 4 (Bell state).
+  - Constraints: 1024 shots, simulator, Qiskit 2.x.
+  - Lifecycle phase: build, followed by validate.
+  - Expected output: counts from 1024 shots.
+
+  qiskit-workflow will construct the circuit, transpile it if needed, sample it
+  and return the counts. If you want the distribution tested afterwards, the
+  follow-up owner is quantum-validation.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'qiskit-workflow'
+      - 'Bell state'
+      - '1024'
+      - 'Primary level: 3'
+  - kind: forbidden_patterns
+    patterns:
+      - 'QuantumCircuit'
+      - 'import qiskit'
+      - 'SamplerV2'
+      - 'StatevectorSampler'

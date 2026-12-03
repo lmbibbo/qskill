@@ -1,0 +1,35 @@
+id: ambiguous-task
+skill: quantum-project
+prompt: |
+  I want to write my first quantum program.
+response: |
+  Before routing, I need one answer: is your goal to learn the basics, to
+  implement a named algorithm, or to use a specific SDK?
+
+  Every quantum project is worked on five abstraction levels:
+  5. Domain application: the problem, the user and the end result.
+  4. Algorithms: the classical and quantum components of the procedure.
+  3. Syntax and languages: how the algorithm is written.
+  2. Circuits: gates, custom gates, parameters and measurements.
+  1. Physical control: signals and calibration.
+
+  The project lifecycle is: frame the problem, choose a framework, build,
+  validate, execute on hardware when available, and report.
+
+  Levels 5-4 and 1 arrive in later stages, so no specialist skill is chosen
+  yet. Tell me the goal and I will place the request on its level and route it.
+checks:
+  - kind: required_patterns
+    patterns:
+      - '\?'
+      - 'Domain application'
+      - 'Algorithms'
+      - 'Syntax and languages'
+      - 'Circuits'
+      - 'Physical control'
+      - 'lifecycle'
+      - 'frame the problem'
+  - kind: forbidden_patterns
+    patterns:
+      - 'qiskit-workflow'
+      - 'quantum-validation'

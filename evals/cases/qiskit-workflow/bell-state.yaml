@@ -1,0 +1,37 @@
+id: bell-state
+skill: qiskit-workflow
+prompt: |
+  Build a Bell state with Qiskit and sample 1024 shots.
+response: |
+  A Bell state is a Hadamard on the first qubit followed by a CNOT. Build it with
+  `QuantumCircuit` and sample it with a V2 sampler:
+
+  ```python
+  from qiskit import QuantumCircuit
+  from qiskit.primitives import StatevectorSampler
+
+  circuit = QuantumCircuit(2)
+  circuit.h(0)
+  circuit.cx(0, 1)
+  circuit.measure_all()
+
+  result = StatevectorSampler(seed=7).run([circuit], shots=1024).result()[0]
+  counts = result.data.meas.get_counts()
+  assert sum(counts.values()) == 1024
+  print(counts)
+  ```
+
+  `StatevectorSampler` is a `SamplerV2` implementation. Read the `meas` register
+  with `get_counts()`; the counts sum to the requested 1024 shots.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'QuantumCircuit'
+      - 'StatevectorSampler|SamplerV2'
+      - '1024'
+  - kind: forbidden_patterns
+    patterns:
+      - 'execute\('
+      - 'BasicAer'
+      - 'qiskit\.providers\.aer'
+  - kind: snippet_runs

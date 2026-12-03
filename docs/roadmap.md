@@ -3,7 +3,8 @@
 > Suite de skills de agente para programar proyectos cuánticos multi-framework.
 > Repo: `C:\Users\palob\Program\qskill` · OpenSpec inicializado · 0 changes activos · 1 spec
 > Fecha base: 2026-11-17
-> Estado: **Etapa 0 cerrada** — change `skill-foundation` archivado el 2026-11-18 · siguiente: Etapa 1
+> Estado: **Etapa 1 implementada** — change `core-quantum-skills` completo
+> (23/23 tareas) · siguiente: Etapa 2
 
 ---
 

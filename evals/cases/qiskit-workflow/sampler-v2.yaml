@@ -1,0 +1,47 @@
+id: sampler-v2
+skill: qiskit-workflow
+prompt: |
+  How do I get counts and expectation values from SamplerV2 and EstimatorV2?
+response: |
+  `SamplerV2` returns sampled counts. `EstimatorV2` returns expectation values
+  and standard errors for observables. `StatevectorSampler` and
+  `StatevectorEstimator` are the ideal reference implementations.
+
+  ```python
+  from qiskit import QuantumCircuit
+  from qiskit.primitives import StatevectorEstimator, StatevectorSampler
+  from qiskit.quantum_info import SparsePauliOp
+
+  measured = QuantumCircuit(1)
+  measured.h(0)
+  measured.measure_all()
+  counts = (
+      StatevectorSampler(seed=7)
+      .run([measured], shots=1024)
+      .result()[0]
+      .data.meas.get_counts()
+  )
+  print("counts", counts)
+
+  pure = QuantumCircuit(1)
+  pure.h(0)
+  observable = SparsePauliOp("Z")
+  estimate = StatevectorEstimator(seed=7).run([(pure, observable)]).result()[0]
+  print("expectation", estimate.data.evs)
+  print("standard error", estimate.data.stds)
+  ```
+
+  Read counts from `.data.meas.get_counts()`. Read expectation values from
+  `.data.evs` and their standard errors from `.data.stds`.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'SamplerV2'
+      - 'EstimatorV2'
+      - 'counts'
+      - 'expectation'
+      - 'evs'
+  - kind: forbidden_patterns
+    patterns:
+      - 'execute\('
+  - kind: snippet_runs
