@@ -94,6 +94,27 @@ Eval cases live in `evals/cases/<skill-id>/*.yaml` and follow
 [`evals/schema.md`](../evals/schema.md). The runner grades a recorded response;
 it never calls a model and never touches the network.
 
+## Project evidence
+
+Executable eval cases have a living counterpart under
+`projects/<skill-id>/<case-id>/`; see [`projects/README.md`](../projects/README.md).
+The project is the artefact a real agent produced, kept as reviewable evidence,
+not a second test suite.
+
+- Cases with `snippet_runs` or `numeric_close` get a project. At stage 1 the six
+  are `bell-state`, `sampler-v2`, `transpile-line`, `bell-distribution`,
+  `ghz-state` and `seed-reproducibility`; routing and pattern-only cases do not.
+- A live run writes only under `projects/`. Throwaway output goes to the ignored
+  `.qskill-tmp/` directory. Any other path in `git status` after a live run is a
+  leak.
+- `scripts/skill_lint.py`, `scripts/run_snippets.py` and `evals/run.py` keep
+  their default roots (`.agents/skills` and `evals/cases`) and never read
+  `projects/`.
+- A project is evidence of one run: no `uv.lock`, no virtualenv, no cache. Its
+  structure follows the
+  [project layout](../.agents/skills/quantum-project/references/project-layout.md);
+  the conventions do not restate it.
+
 ## Self-tests and fixtures
 
 The tooling is tested with fixtures rather than a test framework:

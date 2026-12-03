@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "00": 517,
+    "11": 507
+  },
+  "shots": 1024,
+  "seed": 7,
+  "qiskit_version": "2.4.2",
+  "python_version": "3.12.10",
+  "date": "2026-12-03"
+}

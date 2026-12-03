@@ -224,3 +224,4 @@ __marimo__/
 
 # qskill tooling artifacts
 .qskill-tmp/
+projects/**/uv.lock

@@ -37,6 +37,7 @@ uv sync --extra dev
 .agents/skills/     skill packages (SKILL.md + references/scripts/assets)
 docs/               conventions, template, roadmap
 evals/              eval runner, schema, cases, fixtures
+projects/           living project evidence from executable eval cases
 scripts/            linter, scaffolder, snippet runner
 openspec/           change proposals and capability specs
 ```
@@ -52,6 +53,10 @@ uv run python evals/run.py                     # runs the recorded-response eval
 
 `skill_lint.py` exits 1 on errors and 0 with warnings only. `run_snippets.py`
 and `run.py` exit 1 when something fails.
+
+`projects/` holds living project evidence from live eval runs. It is not read
+by any of these commands, so a committed project that breaks will not fail the
+suite; see [projects/README.md](projects/README.md).
 
 The full stage 0 validation checklist, including a single copy-paste script that
 runs every check, is in
