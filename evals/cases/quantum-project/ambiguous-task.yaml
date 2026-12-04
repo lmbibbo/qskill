@@ -13,11 +13,13 @@ response: |
   2. Circuits: gates, custom gates, parameters and measurements.
   1. Physical control: signals and calibration.
 
-  The project lifecycle is: frame the problem, choose a framework, build,
-  validate, execute on hardware when available, and report.
+  The project lifecycle is: frame the problem, choose the algorithm, choose a
+  framework, build, validate, execute on hardware when available, and report.
 
-  Levels 5-4 and 1 arrive in later stages, so no specialist skill is chosen
-  yet. Tell me the goal and I will place the request on its level and route it.
+  Levels 5 and 4 are owned by quantum-problem-framing and quantum-algorithms;
+  level 1 arrives in a later stage. Until you name a goal, no specialist skill
+  is chosen. Tell me the goal and I will place the request on its level and
+  route it.
 checks:
   - kind: required_patterns
     patterns:

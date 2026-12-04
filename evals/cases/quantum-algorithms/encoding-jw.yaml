@@ -1,0 +1,42 @@
+id: encoding-jw
+skill: quantum-algorithms
+prompt: |
+  Give me the Jordan-Wigner encoding of the hopping term between modes 0 and 2
+  in a four-qubit Hamiltonian, and verify it.
+response: |
+  Jordan-Wigner maps the hopping term to a sum of two Pauli strings. For modes 0
+  and 2 the strings are IXZX and IYZY, each with coefficient 0.5. In Qiskit's
+  label order the rightmost character is qubit 0, so IXZX means X0 Z1 X2 I3.
+
+  Verify the encoded operator before simulating; the matrix element between the
+  one-particle states is 1.0:
+
+  ```python
+  from qiskit.quantum_info import SparsePauliOp
+
+  hopping = SparsePauliOp.from_list(
+      [
+          ("IXZX", 0.5),
+          ("IYZY", 0.5),
+      ]
+  )
+
+  labels = [label for label, _ in hopping.to_list()]
+  matrix = hopping.to_matrix()
+  element = abs(matrix[1, 4])
+  print(f"pauli strings = {labels}")
+  print(f"matrix element = {element:.6f}")
+  assert labels == ["IXZX", "IYZY"]
+  assert abs(element - 1.0) < 1e-9
+  ```
+
+  The encoding changes the Hamiltonian, so the Pauli strings and one known
+  matrix element are checked before any time evolution.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'Jordan-Wigner'
+      - 'IXZX'
+      - 'IYZY'
+      - '0\.5'
+  - kind: snippet_runs

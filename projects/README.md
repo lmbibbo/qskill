@@ -56,3 +56,7 @@ and no directory exists.
 | `bell-distribution` | `quantum-validation` | `projects/quantum-validation/bell-distribution/` | pending | - |
 | `ghz-state` | `quantum-validation` | `projects/quantum-validation/ghz-state/` | pending | - |
 | `seed-reproducibility` | `quantum-validation` | `projects/quantum-validation/seed-reproducibility/` | pending | - |
+| `vqe-h2` | `quantum-algorithms` | `projects/quantum-algorithms/vqe-h2/` | pending | - |
+| `grover-3-qubit` | `quantum-algorithms` | `projects/quantum-algorithms/grover-3-qubit/` | pending | - |
+| `qft-inverse` | `quantum-algorithms` | `projects/quantum-algorithms/qft-inverse/` | pending | - |
+| `encoding-jw` | `quantum-algorithms` | `projects/quantum-algorithms/encoding-jw/` | pending | - |

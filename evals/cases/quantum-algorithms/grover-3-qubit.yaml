@@ -1,0 +1,69 @@
+id: grover-3-qubit
+skill: quantum-algorithms
+prompt: |
+  Give me a three-qubit Grover search for the marked state 101 and tell me the
+  success probability.
+response: |
+  Grover needs an oracle that marks 101 and a diffusion operator. For three
+  qubits the optimal iteration count is two. The marked state has
+  probability = 0.945312, above the 0.9 threshold:
+
+  ```python
+  from qiskit import QuantumCircuit
+  from qiskit.quantum_info import Statevector
+
+  marked = "101"
+  n = 3
+  iterations = 2
+
+
+  def oracle(circuit):
+      circuit.x(1)
+      circuit.h(2)
+      circuit.ccx(0, 1, 2)
+      circuit.h(2)
+      circuit.x(1)
+
+
+  def diffusion(circuit):
+      for qubit in range(n):
+          circuit.h(qubit)
+          circuit.x(qubit)
+      circuit.h(n - 1)
+      circuit.ccx(0, 1, n - 1)
+      circuit.h(n - 1)
+      for qubit in range(n):
+          circuit.x(qubit)
+          circuit.h(qubit)
+
+
+  grover = QuantumCircuit(n)
+  for qubit in range(n):
+      grover.h(qubit)
+  for _ in range(iterations):
+      oracle(grover)
+      diffusion(grover)
+
+  state = Statevector.from_instruction(grover)
+  probability = state.probabilities_dict().get(marked, 0.0)
+  print(f"probability = {probability:.6f}")
+  assert probability > 0.9
+  ```
+
+  Read the exact statevector probability first; only then sample to show the
+  measurement behavior.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'Grover'
+      - '0\.9'
+      - 'oracle|diffusion'
+  - kind: numeric_close
+    target: 0.945
+    tolerance: 0.04
+    pattern: 'probability\s*=\s*([0-9.]+)'
+  - kind: forbidden_patterns
+    patterns:
+      - 'execute\('
+      - 'BasicAer'
+  - kind: snippet_runs

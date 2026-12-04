@@ -11,10 +11,10 @@ overlapping skills.
 
 ### Requirement: Single-owner routing
 
-When a request targets a specific SDK or a specific kind of validation, the hub
-SHALL name exactly one specialist skill as the owner and hand off the goal, the
-constraints and the current lifecycle step. It SHALL NOT restate that
-specialist's API syntax.
+When a request targets a specific SDK, a specific kind of validation, or a
+specific algorithm or framing decision, the hub SHALL name exactly one
+specialist skill as the owner and hand off the goal, the constraints and the
+current lifecycle step. It SHALL NOT restate that specialist's API syntax.
 
 #### Scenario: Qiskit implementation request
 - **WHEN** the user asks "build a Bell state with Qiskit and sample 1024 shots"
@@ -32,6 +32,17 @@ specialist's API syntax.
 - **WHEN** a request needs both project planning and Qiskit code
 - **THEN** the hub answers the planning part, names `qiskit-workflow` for the
   code, and includes no Qiskit API calls itself (eval `qiskit-task`)
+
+#### Scenario: Algorithm selection request
+- **WHEN** the user asks which algorithm to use for an optimization problem
+- **THEN** the hub routes to `quantum-algorithms`, carries the problem and the
+  classical baseline into the hand-off, and includes no Qiskit API calls
+  (eval `algorithm-task`)
+
+#### Scenario: Framing request
+- **WHEN** the user asks whether a problem is a good fit for a quantum attempt
+- **THEN** the hub routes to `quantum-problem-framing`, carries the goal and
+  the baseline evidence, and includes no circuit code (eval `framing-task`)
 
 ### Requirement: Ambiguity is resolved before routing
 
@@ -77,14 +88,19 @@ supplies the goal, and the skill or later stage that owns the primary level.
 #### Scenario: Domain application request
 - **WHEN** the user asks how to apply quantum computing to portfolio optimization
 - **THEN** the hub places the request at level 5, asks for the intended outcome
-  and the classical baseline, marks algorithm and framing work as a later stage,
-  and names no current specialist skill yet (eval `ambiguous-task`)
+  and the classical baseline, and names `quantum-problem-framing` as the owner
+  (eval `framing-task`)
 
 #### Scenario: Language and circuit request
 - **WHEN** the user asks for a Qiskit circuit that runs a Grover search
 - **THEN** the hub names level 3 for the Qiskit syntax and level 2 for the
-  circuit, delegates the code to `qiskit-workflow`, and leaves the level 4
-  algorithm choice to a later stage (eval `qiskit-task`)
+  circuit, delegates the code to `qiskit-workflow`, and names
+  `quantum-algorithms` for the level 4 algorithm choice (eval `qiskit-task`)
+
+#### Scenario: Algorithm selection request
+- **WHEN** the user asks which algorithm fits a problem
+- **THEN** the hub names level 4, names `quantum-algorithms` as the owner, and
+  leaves level 3 syntax to `qiskit-workflow` (eval `algorithm-task`)
 
 #### Scenario: Physical control request
 - **WHEN** the user asks about pulse-level control or calibration on hardware

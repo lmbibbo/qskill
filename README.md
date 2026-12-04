@@ -6,12 +6,14 @@ PennyLane and Cirq.
 
 ## Status
 
-Stage 1 is implemented: three quantum skills ship under `.agents/skills/` —
+Stage 2 is implemented: five quantum skills ship under `.agents/skills/` —
 `quantum-project` (hub, lifecycle and five abstraction levels),
+`quantum-problem-framing` (go/no-go, classical baseline and resources),
+`quantum-algorithms` (family selection and numerical criteria),
 `qiskit-workflow` (Qiskit 2.4–2.5 circuits) and `quantum-validation`
-(correctness and statistics) — with ten eval cases passing offline. Stages 2–5
-remain planned. See [docs/roadmap.md](docs/roadmap.md) for the staged plan and
-[docs/conventions.md](docs/conventions.md) for the rules.
+(correctness and statistics) — with sixteen eval cases passing offline. Stages
+3–5 remain planned. See [docs/roadmap.md](docs/roadmap.md) for the staged plan
+and [docs/conventions.md](docs/conventions.md) for the rules.
 
 ## Requirements
 
@@ -101,5 +103,5 @@ Work is planned with OpenSpec:
 
 ```bash
 openspec list
-openspec status --change skill-foundation
+openspec list --specs
 ```

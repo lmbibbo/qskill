@@ -5,8 +5,9 @@ prompt: |
   counts {"00": 507, "11": 517}?
 response: |
   This is a validation request. The primary level is 4 (the Bell procedure) and
-  the artefact under test is at level 2 (the circuit's output). The owner is
-  quantum-validation.
+  the artefact under test is at level 2 (the circuit's output). The level-4
+  procedure is already fixed; quantum-algorithms owns that choice when it is
+  open. The owner is quantum-validation.
 
   Hand-off:
   - Measured counts: 00 -> 507, 11 -> 517, from 1024 shots.

@@ -5,7 +5,9 @@ prompt: |
 response: |
   This request belongs to levels 3 and 2: Qiskit syntax and a two-qubit
   circuit. The goal level is 4, because the Bell state is the procedure the
-  circuit must realise. The owner is qiskit-workflow.
+  circuit must realise. At level 4, quantum-algorithms owns the procedure
+  choice when it is open; here it is already fixed as a Bell state. The owner
+  is qiskit-workflow.
 
   Hand-off:
   - Goal: prepare a Bell state and sample 1024 shots.

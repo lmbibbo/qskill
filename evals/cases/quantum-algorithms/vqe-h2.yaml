@@ -1,0 +1,68 @@
+id: vqe-h2
+skill: quantum-algorithms
+prompt: |
+  What is the H2 ground-state energy with a small VQE, and how do I know the
+  answer is right?
+response: |
+  Use a one-parameter ansatz and a deterministic grid search, so the pipeline is
+  reproducible without an optimizer dependency. The target is the H2 reference
+  near -1.137 Ha with a 0.05 Ha window.
+
+  The minimum is energy = -1.137302 Ha, inside that window. Check it with a
+  statevector expectation value before any sampling:
+
+  ```python
+  import numpy as np
+
+  from qiskit import QuantumCircuit
+  from qiskit.circuit import Parameter
+  from qiskit.quantum_info import SparsePauliOp, Statevector
+
+  electronic = SparsePauliOp.from_list(
+      [
+          ("II", -1.052373245772859),
+          ("IZ", 0.39793742484318045),
+          ("ZI", -0.39793742484318045),
+          ("ZZ", -0.01128010425623538),
+          ("XX", 0.18093119978423156),
+      ]
+  )
+  nuclear_repulsion = 0.719968
+
+  theta = Parameter("theta")
+  ansatz = QuantumCircuit(2)
+  ansatz.x(1)
+  ansatz.ry(theta, 0)
+  ansatz.cx(0, 1)
+
+
+  def energy_at(value):
+      bound = ansatz.assign_parameters({theta: value})
+      state = Statevector.from_instruction(bound)
+      return float(np.real(state.expectation_value(electronic))) + nuclear_repulsion
+
+
+  grid = np.linspace(-np.pi, np.pi, 401)
+  best = min(grid, key=energy_at)
+  energy = energy_at(best)
+  print(f"energy = {energy:.6f}")
+  assert abs(energy - -1.137) < 0.05
+  ```
+
+  VQE minimizes an expectation value; the statevector check proves the energy
+  before a shot-based run.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'VQE|variational'
+      - '0\.05'
+      - 'statevector|expectation'
+  - kind: numeric_close
+    target: -1.137
+    tolerance: 0.05
+    pattern: 'energy\s*=\s*(-?\d+\.\d+)'
+  - kind: forbidden_patterns
+    patterns:
+      - 'execute\('
+      - 'BasicAer'
+  - kind: snippet_runs

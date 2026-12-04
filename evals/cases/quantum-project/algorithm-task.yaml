@@ -1,0 +1,36 @@
+id: algorithm-task
+skill: quantum-project
+prompt: |
+  Which algorithm should I use for an n-queens optimization project? My
+  classical baseline is backtracking search.
+response: |
+  This request belongs to level 4: the algorithm family and its numerical
+  criterion. The level above is level 5, which supplies the goal and the
+  baseline.
+
+  The owner is quantum-algorithms.
+
+  Hand-off:
+  - Goal: solve n-queens as an optimization problem.
+  - Classical baseline: backtracking search.
+  - Primary level: 4 (algorithm family); goal level: 5 (domain application).
+  - Lifecycle phase: choose the algorithm.
+  - Expected output: a family (or a statement that none fits), a numerical
+    success criterion and the check that proves it.
+
+  If the family is still open because the instance size or the target simulator
+  is unknown, quantum-problem-framing supplies that budget first.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'quantum-algorithms'
+      - 'Level 4|level 4|Primary level: 4'
+      - 'backtracking'
+      - 'baseline'
+  - kind: forbidden_patterns
+    patterns:
+      - 'QuantumCircuit'
+      - 'import qiskit'
+      - 'SamplerV2'
+      - 'StatevectorSampler'
+      - 'execute\('

@@ -9,8 +9,8 @@ serve.
 
 | Level | Name | Question it answers | Examples | Owner |
 |---|---|---|---|---|
-| 5 | Domain application | Which problem, for whom, and what end result does the user need? | chemistry, optimization, finance, logistics | `quantum-problem-framing` (stage 2); the hub frames it now |
-| 4 | Algorithms | Which classical and quantum components make up the procedure? | Grover, Shor, VQE, QAOA, phase estimation | `quantum-algorithms` (stage 2) |
+| 5 | Domain application | Which problem, for whom, and what end result does the user need? | chemistry, optimization, finance, logistics | `quantum-problem-framing` |
+| 4 | Algorithms | Which classical and quantum components make up the procedure? | Grover, Shor, VQE, QAOA, phase estimation | `quantum-algorithms` |
 | 3 | Syntax and languages | How is the algorithm written? | Qiskit (Python), Braket, Cirq, PennyLane | `qiskit-workflow`; one skill per SDK from stage 3 |
 | 2 | Circuits | How is the program represented? | gates, custom gates, parameters, measurements | `qiskit-workflow` |
 | 1 | Physical control | How are signals generated, calibrated and read? | OpenPulse, electronics, calibration | `quantum-hardware-execution` (stage 4) |
@@ -23,16 +23,17 @@ serve.
 4. Work at the highest level that answers the question; descend only when the
    level below is required.
 
-Never claim to implement a level that stage 1 does not cover. Levels 5–4 and 1
-are named, routed and deferred; levels 3 and 2 are owned by `qiskit-workflow`.
+Never claim to implement a level the suite does not cover. Levels 5 and 4 are
+owned by `quantum-problem-framing` and `quantum-algorithms`; levels 3 and 2 by
+`qiskit-workflow`; level 1 is named and deferred to stage 4.
 
 ## Placing a request
 
 | Request | Primary level | Goal level | Route |
 |---|---|---|---|
-| "Apply quantum computing to portfolio optimization" | 5 | — | frame the problem; algorithms and framing are stage 2 |
-| "Which algorithm fits this scheduling problem?" | 4 | 5 | defer to stage 2, keep the problem statement |
-| "Write this search in Qiskit" | 3 | 4 | `qiskit-workflow` |
+| "Apply quantum computing to portfolio optimization" | 5 | — | `quantum-problem-framing`, then `quantum-algorithms` |
+| "Which algorithm fits this scheduling problem?" | 4 | 5 | `quantum-algorithms`; use the framing record |
+| "Write this search in Qiskit" | 3 | 4 | `qiskit-workflow`; name `quantum-algorithms` for the family |
 | "Why does my circuit have this depth after transpiling?" | 2 | 3 | `qiskit-workflow` |
 | "Tune the pulses on this backend" | 1 | 2 | defer to stage 4; offer simulation |
 
