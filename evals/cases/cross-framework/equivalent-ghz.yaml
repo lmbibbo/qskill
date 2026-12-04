@@ -1,0 +1,105 @@
+id: equivalent-ghz
+skill: cross-framework
+prompt: |
+  Build a three-qubit GHZ state in Qiskit, PennyLane and Cirq, sample 4096 shots
+  in each, and show that the distributions agree.
+response: |
+  Apply a Hadamard and two CNOTs in every framework, sample 4096 shots on an
+  ideal simulator, and compare each distribution with the ideal 50/50
+  distribution over `000` and `111`:
+
+  ```python
+  SHOTS = 4096
+
+  def normalize(counts, n):
+      out = {}
+      for key, value in counts.items():
+          if isinstance(key, int):
+              bits = format(key, f"0{n}b")
+          else:
+              bits = str(key).replace(" ", "")
+              if bits.startswith("0x"):
+                  bits = format(int(bits, 16), f"0{n}b")
+              else:
+                  bits = bits.zfill(n)
+          out[bits] = out.get(bits, 0) + int(value)
+      return out
+
+  def tvd(counts, ideal):
+      keys = set(counts) | set(ideal)
+      return 0.5 * sum(
+          abs(counts.get(k, 0) / SHOTS - ideal.get(k, 0.0)) for k in keys
+      )
+
+  # Qiskit
+  from qiskit import QuantumCircuit
+  from qiskit.primitives import StatevectorSampler
+
+  qc = QuantumCircuit(3)
+  qc.h(0)
+  qc.cx(0, 1)
+  qc.cx(1, 2)
+  qc.measure_all()
+  qiskit_counts = StatevectorSampler(seed=7).run(
+      [qc], shots=SHOTS
+  ).result()[0].data.meas.get_counts()
+
+  # PennyLane
+  import pennylane as qml
+
+  dev = qml.device("default.qubit", wires=3, seed=7)
+
+  @qml.set_shots(shots=SHOTS)
+  @qml.qnode(dev)
+  def ghz():
+      qml.Hadamard(wires=0)
+      qml.CNOT(wires=[0, 1])
+      qml.CNOT(wires=[1, 2])
+      return qml.counts()
+
+  pennylane_counts = ghz()
+
+  # Cirq
+  import cirq
+
+  q0, q1, q2 = cirq.LineQubit.range(3)
+  circuit = cirq.Circuit(
+      cirq.H(q0),
+      cirq.CNOT(q0, q1),
+      cirq.CNOT(q1, q2),
+      cirq.measure(q0, q1, q2, key="m"),
+  )
+  cirq_counts = cirq.Simulator(seed=7).run(
+      circuit, repetitions=SHOTS
+  ).histogram(key="m")
+
+  ideal = {"000": 0.5, "111": 0.5}
+  distances = {}
+  for name, counts in [
+      ("qiskit", qiskit_counts),
+      ("pennylane", pennylane_counts),
+      ("cirq", cirq_counts),
+  ]:
+      distances[name] = tvd(normalize(counts, 3), ideal)
+      print(name, distances[name])
+
+  assert all(distance <= 0.05 for distance in distances.values())
+  ```
+
+  Report each framework's distance separately. The 0.05 threshold is the same
+  as for the Bell case; if a result is flaky, raise the shot count instead of
+  widening the tolerance.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'StatevectorSampler'
+      - 'qml\.QNode|@qml\.qnode'
+      - 'cirq\.Simulator|cirq\.Circuit'
+      - '4096'
+      - '0\.05'
+      - '000|111'
+  - kind: forbidden_patterns
+    patterns:
+      - 'execute\('
+      - 'BasicAer'
+  - kind: snippet_runs

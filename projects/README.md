@@ -7,10 +7,11 @@ suite.
 
 ## Path convention
 
-`projects/<skill-id>/<case-id>/` mirrors
-`evals/cases/<skill-id>/<case-id>.yaml`. Grouping by skill keeps case ids unique.
-Running the same case again overwrites the same folder, so `git diff` shows what
-changed between runs and `git log` is the history of runs.
+`projects/<skill-or-capability-id>/<case-id>/` mirrors
+`evals/cases/<skill-or-capability-id>/<case-id>.yaml`. Grouping by skill or
+capability keeps case ids unique. Running the same case again overwrites the same
+folder, so `git diff` shows what changed between runs and `git log` is the
+history of runs.
 
 Only cases with `snippet_runs` or `numeric_close` get a project. Routing cases
 and `reject-old-api` grade wording, not a runnable artefact, so they have no
@@ -60,3 +61,11 @@ and no directory exists.
 | `grover-3-qubit` | `quantum-algorithms` | `projects/quantum-algorithms/grover-3-qubit/` | pending | - |
 | `qft-inverse` | `quantum-algorithms` | `projects/quantum-algorithms/qft-inverse/` | pending | - |
 | `encoding-jw` | `quantum-algorithms` | `projects/quantum-algorithms/encoding-jw/` | pending | - |
+| `pennylane-bell-state` | `pennylane-workflow` | `projects/pennylane-workflow/pennylane-bell-state/` | pending | - |
+| `pennylane-vqe-gradient` | `pennylane-workflow` | `projects/pennylane-workflow/pennylane-vqe-gradient/` | pending | - |
+| `pennylane-device-shots` | `pennylane-workflow` | `projects/pennylane-workflow/pennylane-device-shots/` | pending | - |
+| `cirq-bell-state` | `cirq-workflow` | `projects/cirq-workflow/cirq-bell-state/` | pending | - |
+| `cirq-moments-optimize` | `cirq-workflow` | `projects/cirq-workflow/cirq-moments-optimize/` | pending | - |
+| `cirq-simulator-sampling` | `cirq-workflow` | `projects/cirq-workflow/cirq-simulator-sampling/` | pending | - |
+| `equivalent-bell` | `cross-framework` | `projects/cross-framework/equivalent-bell/` | pending | - |
+| `equivalent-ghz` | `cross-framework` | `projects/cross-framework/equivalent-ghz/` | pending | - |

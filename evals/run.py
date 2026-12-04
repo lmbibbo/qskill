@@ -3,9 +3,10 @@
 Usage:
     python evals/run.py [--cases PATH] [--skill ID] [--list]
 
-Cases are YAML files under ``<cases>/<skill-id>/*.yaml``. The runner grades the
-recorded ``response`` (or ``response_file``); it never calls a model and never
-uses the network. See evals/schema.md.
+Cases are YAML files under ``<cases>/<skill-or-capability-id>/*.yaml``. A
+cross-cutting capability may use its capability id as the group. The runner
+grades the recorded ``response`` (or ``response_file``); it never calls a model
+and never uses the network. See evals/schema.md.
 
 Exit codes:
     0  every case passed, or --list was used
@@ -182,7 +183,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=str(DEFAULT_CASES_DIR),
         help=f"cases root directory (default: {DEFAULT_CASES_DIR})",
     )
-    parser.add_argument("--skill", help="only run cases for this skill ID")
+    parser.add_argument(
+        "--skill", help="only run cases for this skill or capability ID"
+    )
     parser.add_argument(
         "--list",
         action="store_true",

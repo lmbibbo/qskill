@@ -6,14 +6,17 @@ PennyLane and Cirq.
 
 ## Status
 
-Stage 2 is implemented: five quantum skills ship under `.agents/skills/` —
+Stage 3 is implemented: seven quantum skills ship under `.agents/skills/` —
 `quantum-project` (hub, lifecycle and five abstraction levels),
 `quantum-problem-framing` (go/no-go, classical baseline and resources),
 `quantum-algorithms` (family selection and numerical criteria),
-`qiskit-workflow` (Qiskit 2.4–2.5 circuits) and `quantum-validation`
-(correctness and statistics) — with sixteen eval cases passing offline. Stages
-3–5 remain planned. See [docs/roadmap.md](docs/roadmap.md) for the staged plan
-and [docs/conventions.md](docs/conventions.md) for the rules.
+`qiskit-workflow` (Qiskit 2.4–2.5 circuits), `pennylane-workflow` (PennyLane 0.45
+QNodes, devices and gradients), `cirq-workflow` (Cirq 1.7 circuits, moments and
+simulators) and `quantum-validation` (correctness, statistics and
+cross-framework comparison) — with twenty-four eval cases passing offline,
+including Bell and GHZ equivalence across all three SDKs. Stages 4–5 remain
+planned. See [docs/roadmap.md](docs/roadmap.md) for the staged plan and
+[docs/conventions.md](docs/conventions.md) for the rules.
 
 ## Requirements
 
@@ -26,8 +29,8 @@ and [docs/conventions.md](docs/conventions.md) for the rules.
 uv sync --all-extras
 ```
 
-Extras: `qiskit`, `pennylane`, `cirq` and `dev` (PyYAML). To work on the tooling
-only:
+Extras: `qiskit` (2.4–2.5), `pennylane` (0.45.x), `cirq` (1.7.x) and `dev`
+(PyYAML). To work on the tooling only:
 
 ```bash
 uv sync --extra dev
@@ -81,8 +84,8 @@ uv run python scripts/run_snippets.py .agents/skills/quantum-project
 ```
 
 A skill is ready when the linter reports no errors, every Python block executes,
-and its eval cases pass. Eval cases go in `evals/cases/<skill-id>/`; see
-[evals/schema.md](evals/schema.md).
+and its eval cases pass. Eval cases go in
+`evals/cases/<skill-or-capability-id>/`; see [evals/schema.md](evals/schema.md).
 
 ## Self-tests
 

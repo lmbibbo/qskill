@@ -1,10 +1,10 @@
 # qskill — Plan de ejecución por etapas
 
 > Suite de skills de agente para programar proyectos cuánticos multi-framework.
-> Repo: `C:\Users\palob\Program\qskill` · OpenSpec inicializado · 0 changes activos · 6 specs
+> Repo: `C:\Users\palob\Program\qskill` · OpenSpec inicializado · 1 change activo · 6 specs
 > Fecha base: 2026-11-17
-> Estado: **Etapa 2 implementada y archivada** — change `algorithm-skills`
-> (27/27 tareas, archivado el 2026-12-03) · siguiente: Etapa 3
+> Estado: **Etapa 3 implementada** — change `multiframework-skills`
+> (31/31 tareas, pendiente de archivo) · siguiente: Etapa 4
 
 ---
 

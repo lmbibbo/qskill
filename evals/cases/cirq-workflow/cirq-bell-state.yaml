@@ -1,0 +1,39 @@
+id: cirq-bell-state
+skill: cirq-workflow
+prompt: |
+  Build a Bell state in Cirq and sample 1024 shots.
+response: |
+  Build a `cirq.Circuit` with a Hadamard and a CNOT, add a measurement and run
+  it on `cirq.Simulator`:
+
+  ```python
+  import cirq
+
+  q0, q1 = cirq.LineQubit.range(2)
+  circuit = cirq.Circuit(
+      cirq.H(q0),
+      cirq.CNOT(q0, q1),
+      cirq.measure(q0, q1, key="m"),
+  )
+
+  result = cirq.Simulator(seed=7).run(circuit, repetitions=1024)
+  counts = result.histogram(key="m")
+  assert sum(counts.values()) == 1024
+  print(counts)
+  ```
+
+  The measurement key `m` is the same key passed to `histogram`. With qubits in
+  order `(q0, q1)`, the counts contain only `0` (`00`) and `3` (`11`), each near
+  half of the 1024 shots.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'cirq\.Circuit'
+      - 'cirq\.Simulator|cirq\.Sampler'
+      - 'repetitions=1024'
+      - 'cirq\.measure'
+  - kind: forbidden_patterns
+    patterns:
+      - 'from qiskit|import qiskit'
+      - 'QuantumCircuit'
+  - kind: snippet_runs

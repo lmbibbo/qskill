@@ -1,0 +1,42 @@
+id: cirq-moments-optimize
+skill: cirq-workflow
+prompt: |
+  Show how Cirq moments relate to depth and how a gate-set transformation
+  changes them.
+response: |
+  A Cirq circuit is a sequence of moments. Report `len(circuit)` before and
+  after a transformation, and do not assume the transformed circuit is shorter:
+
+  ```python
+  import cirq
+
+  q0, q1 = cirq.LineQubit.range(2)
+  circuit = cirq.Circuit(cirq.X(q0), cirq.X(q0), cirq.H(q0), cirq.CNOT(q0, q1))
+
+  transformed = cirq.optimize_for_target_gateset(
+      circuit, gateset=cirq.CZTargetGateset()
+  )
+  print("before", len(circuit), "after", len(transformed))
+
+  measured = transformed + cirq.Circuit(cirq.measure(q0, q1, key="m"))
+  result = cirq.Simulator(seed=7).run(measured, repetitions=64)
+  print(result.histogram(key="m"))
+  assert len(transformed) >= 1
+  ```
+
+  `len(circuit)` is the moment count, not the gate count. `optimize_for_target_gateset`
+  rewrites gates into the target set, so the moment count can grow when generic
+  gates become native gates. The transformed circuit still samples, so the
+  transformation preserves a runnable circuit.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'Moment|moment'
+      - 'optimize_for_target_gateset|optimizer'
+      - 'before'
+      - 'after'
+  - kind: forbidden_patterns
+    patterns:
+      - 'from qiskit|import qiskit'
+      - 'QuantumCircuit'
+  - kind: snippet_runs

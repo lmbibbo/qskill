@@ -13,9 +13,10 @@ license: MIT
 
 Stage skill for the level-4 decision: which algorithm family fits a problem, and
 what numerical result proves the implementation correct. The prose is
-SDK-neutral. Executable Qiskit examples live in the references; the canonical
-Qiskit syntax stays with `qiskit-workflow` and statistical acceptance stays with
-`quantum-validation`.
+SDK-neutral. Canonical executable Qiskit examples live in the references;
+PennyLane and Cirq translation notes point to their framework skills. The
+canonical Qiskit syntax stays with `qiskit-workflow` and statistical acceptance
+stays with `quantum-validation`.
 
 ## When to use
 
@@ -41,9 +42,10 @@ Qiskit syntax stays with `qiskit-workflow` and statistical acceptance stays with
    operator).
 5. **Open the matching reference.** Each reference states the method, the
    pitfalls and one executable example with its expected output.
-6. **Hand off.** Qiskit syntax goes to `qiskit-workflow`; shot statistics and
-   tolerances go to `quantum-validation`; go/no-go and the resource budget go
-   to `quantum-problem-framing`.
+6. **Hand off.** Framework syntax goes to the framework skill named by the user
+   (`qiskit-workflow`, `pennylane-workflow` or `cirq-workflow`); shot statistics
+   and tolerances go to `quantum-validation`; go/no-go and the resource budget
+   go to `quantum-problem-framing`.
 7. **Report** the family, the reason, the numerical criterion and the check
    that will prove it.
 
@@ -118,16 +120,18 @@ verify the encoded Pauli strings before any simulation. See
 | Need | Owner |
 |---|---|
 | Qiskit circuit, transpilation, primitives | `qiskit-workflow` |
+| PennyLane QNode, device, gradients | `pennylane-workflow` |
+| Cirq circuit, moments, simulators | `cirq-workflow` |
+| Cross-framework comparison | `quantum-validation` |
 | Shot statistics, standard error, acceptance | `quantum-validation` |
 | Go/no-go, classical baseline, resource budget | `quantum-problem-framing` |
-| Framework choice beyond Qiskit | a later stage |
 
 ## Pitfalls
 
 - Choosing a family before a classical baseline exists; the comparison has no
   meaning without one.
 - Claiming quantum advantage without a resource estimate for the chosen family.
-- Writing Qiskit syntax into the algorithm decision instead of handing off.
+- Writing framework syntax into the algorithm decision instead of handing off.
 - Sampling when the exact statevector answers the question, or the reverse.
 - Forgetting that the encoding changes the Hamiltonian.
 - Treating a single Trotter step as exact when the terms do not commute.
@@ -140,5 +144,8 @@ verify the encoded Pauli strings before any simulation. See
 - [Phase estimation and QFT](references/phase-estimation.md)
 - [Hamiltonian simulation](references/simulation.md)
 - [Qubit encodings](references/encodings.md)
+- [Framework translation notes](references/framework-notes.md)
 - [Qiskit syntax](../qiskit-workflow/SKILL.md)
+- [PennyLane syntax](../pennylane-workflow/SKILL.md)
+- [Cirq syntax](../cirq-workflow/SKILL.md)
 - [Statistical acceptance](../quantum-validation/SKILL.md)

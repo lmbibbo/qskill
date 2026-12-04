@@ -58,8 +58,14 @@ reported as a possible routing collision.
 | stage | strategy, decision criteria, cross-framework method | `quantum-validation` |
 
 A framework skill never explains when an algorithm is appropriate; a stage skill
-never shows framework-specific API calls. When stage knowledge is needed by a
-framework skill, it links to the stage skill instead of repeating it.
+never shows framework-specific API calls in its `SKILL.md`. When stage knowledge
+is needed by a framework skill, it links to the stage skill instead of repeating
+it.
+
+Exception: a stage skill may keep canonical executable examples in
+`references/` when they prove the stage's numerical or methodological claim. Its
+`SKILL.md` remains SDK-neutral, and framework-specific syntax guidance stays in
+the owning framework skill.
 
 ## Executable snippets
 
@@ -90,9 +96,10 @@ Rules marked as errors exit with status 1. Warnings exit 0 and print a summary.
 
 ## Eval cases
 
-Eval cases live in `evals/cases/<skill-id>/*.yaml` and follow
-[`evals/schema.md`](../evals/schema.md). The runner grades a recorded response;
-it never calls a model and never touches the network.
+Eval cases live in `evals/cases/<skill-or-capability-id>/*.yaml` and follow
+[`evals/schema.md`](../evals/schema.md). A cross-cutting capability may use its
+capability id as the case group, for example `cross-framework`. The runner grades
+a recorded response; it never calls a model and never touches the network.
 
 ## Project evidence
 

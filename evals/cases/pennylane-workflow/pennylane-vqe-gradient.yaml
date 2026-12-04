@@ -1,0 +1,44 @@
+id: pennylane-vqe-gradient
+skill: pennylane-workflow
+prompt: |
+  Show a parameterized PennyLane QNode and take its gradient with qml.grad.
+response: |
+  Use a differentiable `pennylane.numpy` parameter, return an expectation value
+  and differentiate the QNode with `qml.grad`:
+
+  ```python
+  import pennylane as qml
+  from pennylane import numpy as np
+
+  dev = qml.device("default.qubit", wires=1)
+
+  @qml.qnode(dev)
+  def energy(theta):
+      qml.RY(theta, wires=0)
+      return qml.expval(qml.PauliZ(0))
+
+  theta = np.array(0.4, requires_grad=True)
+  gradient = qml.grad(energy)(theta)
+
+  step = 0.1
+  before = float(energy(theta))
+  after = float(energy(theta - step * gradient))
+  assert after < before
+  print("gradient", float(gradient), "before", before, "after", after)
+  ```
+
+  `qml.grad` returns a finite derivative for the scalar QNode. A small step in
+  the negative-gradient direction lowers the energy, which confirms the sign
+  and the differentiability of the parameter.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'qml\.QNode|@qml\.qnode'
+      - 'qml\.grad'
+      - 'requires_grad=True'
+      - 'assert after < before'
+  - kind: forbidden_patterns
+    patterns:
+      - 'from qiskit|import qiskit'
+      - 'QuantumCircuit'
+  - kind: snippet_runs

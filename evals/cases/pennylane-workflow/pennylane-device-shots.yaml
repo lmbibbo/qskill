@@ -1,0 +1,44 @@
+id: pennylane-device-shots
+skill: pennylane-workflow
+prompt: |
+  Should I use an analytic PennyLane device or one with shots, and how do I
+  report the uncertainty?
+response: |
+  An analytic `default.qubit` device returns exact expectation values. The
+  `qml.set_shots` transform samples the circuit and introduces statistical
+  uncertainty, which you should report with the estimate:
+
+  ```python
+  import pennylane as qml
+  import numpy as np
+
+  shots = 4096
+  dev = qml.device("default.qubit", wires=1, seed=7)
+
+  @qml.set_shots(shots=shots)
+  @qml.qnode(dev)
+  def sampled():
+      qml.Hadamard(wires=0)
+      return qml.expval(qml.PauliZ(0))
+
+  estimate = float(sampled())
+  standard_error = 1 / np.sqrt(shots)
+  print("estimate", estimate, "standard error", standard_error)
+  assert abs(estimate) < 5 * standard_error
+  ```
+
+  The expectation value of `Z` after a Hadamard is zero. With 4096 shots the
+  standard error is `1/sqrt(4096) = 0.0156`, so a small estimate is expected.
+  State the shot count and the uncertainty next to every finite-shot result.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'default\.qubit'
+      - 'shots'
+      - 'standard error|uncertainty'
+      - 'sqrt'
+  - kind: forbidden_patterns
+    patterns:
+      - 'from qiskit|import qiskit'
+      - 'QuantumCircuit'
+  - kind: snippet_runs

@@ -1,0 +1,102 @@
+id: equivalent-bell
+skill: cross-framework
+prompt: |
+  Build the same Bell state in Qiskit, PennyLane and Cirq, sample 4096 shots in
+  each, and show that the distributions agree.
+response: |
+  Use one ideal simulator per framework, the same 4096 shots and the same seed,
+  then compare each sampled distribution with the ideal 50/50 distribution using
+  the total variation distance (TVD):
+
+  ```python
+  SHOTS = 4096
+
+  def normalize(counts, n):
+      out = {}
+      for key, value in counts.items():
+          if isinstance(key, int):
+              bits = format(key, f"0{n}b")
+          else:
+              bits = str(key).replace(" ", "")
+              if bits.startswith("0x"):
+                  bits = format(int(bits, 16), f"0{n}b")
+              else:
+                  bits = bits.zfill(n)
+          out[bits] = out.get(bits, 0) + int(value)
+      return out
+
+  def tvd(counts, ideal):
+      keys = set(counts) | set(ideal)
+      return 0.5 * sum(
+          abs(counts.get(k, 0) / SHOTS - ideal.get(k, 0.0)) for k in keys
+      )
+
+  # Qiskit
+  from qiskit import QuantumCircuit
+  from qiskit.primitives import StatevectorSampler
+
+  qc = QuantumCircuit(2)
+  qc.h(0)
+  qc.cx(0, 1)
+  qc.measure_all()
+  qiskit_counts = StatevectorSampler(seed=7).run(
+      [qc], shots=SHOTS
+  ).result()[0].data.meas.get_counts()
+
+  # PennyLane
+  import pennylane as qml
+
+  dev = qml.device("default.qubit", wires=2, seed=7)
+
+  @qml.set_shots(shots=SHOTS)
+  @qml.qnode(dev)
+  def bell():
+      qml.Hadamard(wires=0)
+      qml.CNOT(wires=[0, 1])
+      return qml.counts()
+
+  pennylane_counts = bell()
+
+  # Cirq
+  import cirq
+
+  q0, q1 = cirq.LineQubit.range(2)
+  circuit = cirq.Circuit(
+      cirq.H(q0),
+      cirq.CNOT(q0, q1),
+      cirq.measure(q0, q1, key="m"),
+  )
+  cirq_counts = cirq.Simulator(seed=7).run(
+      circuit, repetitions=SHOTS
+  ).histogram(key="m")
+
+  ideal = {"00": 0.5, "11": 0.5}
+  distances = {}
+  for name, counts in [
+      ("qiskit", qiskit_counts),
+      ("pennylane", pennylane_counts),
+      ("cirq", cirq_counts),
+  ]:
+      distances[name] = tvd(normalize(counts, 2), ideal)
+      print(name, distances[name])
+
+  assert all(distance <= 0.05 for distance in distances.values())
+  ```
+
+  TVD is `0.5 * sum(|p_i - q_i|)`, bounded by 1. On ideal simulators at 4096
+  shots the sampling noise stays well below the 0.05 acceptance threshold, and
+  the same distance rule is used for the GHZ case.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'StatevectorSampler'
+      - 'qml\.QNode|@qml\.qnode'
+      - 'cirq\.Simulator|cirq\.Circuit'
+      - '4096'
+      - '0\.05'
+      - 'tvd|total variation'
+  - kind: forbidden_patterns
+    patterns:
+      - 'execute\('
+      - 'BasicAer'
+  - kind: snippet_runs

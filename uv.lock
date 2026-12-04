@@ -861,8 +861,8 @@ qiskit = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cirq", marker = "extra == 'cirq'", specifier = ">=1.4" },
-    { name = "pennylane", marker = "extra == 'pennylane'", specifier = ">=0.40" },
+    { name = "cirq", marker = "extra == 'cirq'", specifier = ">=1.7,<1.8" },
+    { name = "pennylane", marker = "extra == 'pennylane'", specifier = ">=0.45,<0.46" },
     { name = "pyyaml", marker = "extra == 'dev'", specifier = ">=6.0,<7" },
     { name = "qiskit", marker = "extra == 'qiskit'", specifier = ">=2.4,<2.5" },
     { name = "qiskit-aer", marker = "extra == 'qiskit'", specifier = ">=0.17" },

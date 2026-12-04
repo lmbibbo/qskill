@@ -1,15 +1,17 @@
 # Eval case format
 
-An eval case is a YAML file under `evals/cases/<skill-id>/`. The runner grades a
-**recorded response**; it never calls a model and never uses the network. This
-keeps results deterministic and lets the suite run offline.
+An eval case is a YAML file under `evals/cases/<skill-or-capability-id>/`. A
+cross-cutting capability may use its capability id as the group, for example
+`cross-framework`. The runner grades a **recorded response**; it never calls a
+model and never uses the network. This keeps results deterministic and lets the
+suite run offline.
 
 ## Fields
 
 | Field | Required | Meaning |
 |---|---|---|
 | `id` | yes | unique case id within the skill, kebab-case |
-| `skill` | yes | skill ID the case belongs to; must match its directory |
+| `skill` | yes | skill or capability ID the case belongs to; must match its directory |
 | `prompt` | yes | the user request that produced the recorded response |
 | `response` | one of | recorded model answer, inline |
 | `response_file` | one of | path to a recorded answer, relative to the case file |

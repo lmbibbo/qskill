@@ -1,0 +1,39 @@
+id: cirq-simulator-sampling
+skill: cirq-workflow
+prompt: |
+  How do I get the final state and bitstring samples from a Cirq circuit?
+response: |
+  Use `cirq.Simulator` with a fixed seed. `simulate` returns the statevector;
+  `run` returns measurement results; `sample` returns one row per shot:
+
+  ```python
+  import cirq
+
+  q0, q1 = cirq.LineQubit.range(2)
+  circuit = cirq.Circuit(cirq.H(q0), cirq.CNOT(q0, q1))
+  simulator = cirq.Simulator(seed=7)
+
+  state = simulator.simulate(circuit).final_state_vector
+  print("state", state)
+
+  measured = circuit + cirq.Circuit(cirq.measure(q0, q1, key="m"))
+  result = simulator.run(measured, repetitions=1024)
+  print("counts", result.histogram(key="m"))
+  print("shape", result.measurements["m"].shape)
+  ```
+
+  `simulate` does not need measurements; `run` and `sample` do. The fixed seed
+  makes the sampled result reproducible, and `result.measurements["m"]` has one
+  row per shot.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'cirq\.Simulator'
+      - '\.run\(|\.sample\('
+      - 'seed='
+      - 'final_state_vector|histogram'
+  - kind: forbidden_patterns
+    patterns:
+      - 'from qiskit|import qiskit'
+      - 'QuantumCircuit'
+  - kind: snippet_runs
