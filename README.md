@@ -13,7 +13,7 @@ Stage 3 is implemented: seven quantum skills ship under `.agents/skills/` —
 `qiskit-workflow` (Qiskit 2.4–2.5 circuits), `pennylane-workflow` (PennyLane 0.45
 QNodes, devices and gradients), `cirq-workflow` (Cirq 1.7 circuits, moments and
 simulators) and `quantum-validation` (correctness, statistics and
-cross-framework comparison) — with twenty-four eval cases passing offline,
+cross-framework comparison) — with twenty-five eval cases passing offline,
 including Bell and GHZ equivalence across all three SDKs. Stages 4–5 remain
 planned. See [docs/roadmap.md](docs/roadmap.md) for the staged plan and
 [docs/conventions.md](docs/conventions.md) for the rules.

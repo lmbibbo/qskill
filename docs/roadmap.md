@@ -236,7 +236,8 @@ evals/cases/quantum-algorithms/
 ├── vqe-h2.yaml                     # energía cerca de -1.137 Ha ± 0.05
 ├── grover-3-qubit.yaml             # marca encontrada con prob. > 0.9
 ├── qft-inverse.yaml                # QFT + QFT^-1 == identidad
-└── encoding-jw.yaml                # Hamiltoniano 4-qubit correcto
+├── encoding-jw.yaml                # Hamiltoniano 4-qubit correcto
+└── four-queens.yaml                # QAOA sobre 4-queens, estados válidos top
 ```
 
 ### Tareas
@@ -249,7 +250,7 @@ evals/cases/quantum-algorithms/
 
 ### Criterio de aceptación
 
-- 4/4 evals de algoritmos en verde.
+- 5/5 evals de algoritmos en verde.
 - Cada referencia de algoritmo tiene al menos 1 snippet ejecutable.
 - El hub enlaza a estos skills y los evals de routing siguen verdes.
 

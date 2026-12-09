@@ -1,0 +1,101 @@
+id: four-queens
+skill: quantum-algorithms
+prompt: |
+  Use QAOA on a 4-queens instance and show that the valid placements are the
+  most likely outcomes. Report the success probability.
+response: |
+  A 4-queens instance is a constrained combinatorial problem, so the family is
+  variational (QAOA) after the constraints are encoded as an Ising Hamiltonian.
+  Rows and columns are built into a permutation encoding: each 5-bit basis state
+  indexes one of the 4! = 24 permutations of [0, 1, 2, 3], where the permutation
+  lists the column of the queen in each row. The cost is 0 for a permutation with
+  no diagonal conflict and 1 otherwise, so the valid placements are the unique
+  ground states.
+
+  Valid placements: 2, namely (1, 3, 0, 2) and (2, 0, 3, 1). The success
+  criterion is that both are the most likely measured states at the stated reps.
+
+  ```python
+  import itertools
+
+  import numpy as np
+  from qiskit.circuit.library.n_local import qaoa_ansatz
+  from qiskit.quantum_info import SparsePauliOp, Statevector
+  from scipy.optimize import minimize
+
+  n = 4
+  qubits = 5
+  permutations = list(itertools.permutations(range(n)))
+
+
+  def has_diagonal_conflict(perm):
+      for r1 in range(n):
+          for r2 in range(r1 + 1, n):
+              if abs(perm[r1] - perm[r2]) == r2 - r1:
+                  return True
+      return False
+
+
+  valid = [i for i, p in enumerate(permutations) if not has_diagonal_conflict(p)]
+  cost = np.ones(2**qubits)
+  for i in valid:
+      cost[i] = 0.0
+
+  terms = []
+  for mask in range(2**qubits):
+      coefficient = sum(
+          value * (-1.0 if bin(index & mask).count("1") % 2 else 1.0)
+          for index, value in enumerate(cost)
+      ) / 2**qubits
+      if abs(coefficient) > 1e-12:
+          label = "".join(
+              "Z" if (mask >> i) & 1 else "I" for i in reversed(range(qubits))
+          )
+          terms.append((label, coefficient))
+  operator = SparsePauliOp.from_list(terms)
+
+  ansatz = qaoa_ansatz(cost_operator=operator, reps=2)
+  rng = np.random.default_rng(7)
+  best = None
+  for _ in range(5):
+      x0 = rng.uniform(0, np.pi, 4)
+
+      def objective(params):
+          state = Statevector.from_instruction(ansatz.assign_parameters(params))
+          return float(np.dot(cost, np.abs(state.data) ** 2))
+
+      result = minimize(objective, x0, method="COBYLA", options={"maxiter": 120})
+      if best is None or result.fun < best.fun:
+          best = result
+
+  state = Statevector.from_instruction(ansatz.assign_parameters(best.x))
+  probs = np.abs(state.data) ** 2
+  valid_probability = float(sum(probs[i] for i in valid))
+  top = sorted(range(len(probs)), key=lambda i: probs[i], reverse=True)[: len(valid)]
+  print(f"valid placements: {len(valid)}")
+  print(f"valid_probability = {valid_probability:.4f}")
+  print(f"top states: {top}")
+  assert set(top) == set(valid)
+  ```
+
+  At two reps the reference run gives valid_probability = 0.5031 and the two valid
+  states are the top outcomes. The probability is below 1.0 because QAOA at two
+  reps has not fully concentrated on the ground space; more reps or shots tighten
+  it.
+checks:
+  - kind: required_patterns
+    patterns:
+      - 'QAOA'
+      - '4-queens'
+      - 'permutation'
+      - 'valid placements'
+      - 'Ising'
+  - kind: numeric_close
+    target: 2
+    tolerance: 0
+    pattern: '[Vv]alid placements:\s*([0-9]+)'
+  - kind: forbidden_patterns
+    patterns:
+      - 'execute\('
+      - 'BasicAer'
+  - kind: snippet_runs

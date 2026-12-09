@@ -1,0 +1,37 @@
+{
+  "case": "cross-framework/equivalent-bell",
+  "skill": "cross-framework",
+  "date": "2026-12-06",
+  "seed": 7,
+  "shots": 4096,
+  "tolerance": 0.05,
+  "ideal": {
+    "00": 0.5,
+    "11": 0.5
+  },
+  "counts": {
+    "qiskit": {
+      "11": 2030,
+      "00": 2066
+    },
+    "pennylane": {
+      "00": 2066,
+      "11": 2030
+    },
+    "cirq": {
+      "00": 2071,
+      "11": 2025
+    }
+  },
+  "tvd": {
+    "qiskit": 0.00439453125,
+    "pennylane": 0.00439453125,
+    "cirq": 0.005615234375
+  },
+  "versions": {
+    "python": "3.12.10",
+    "qiskit": "2.4.2",
+    "pennylane": "0.45.1",
+    "cirq": "1.7.0"
+  }
+}
